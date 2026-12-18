@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Christmas Tree">
+  <rect x="56" y="96" width="16" height="18" rx="3" fill="#8b5a3c"/>
+  <path d="M64 48 L22 98 Q64 105 106 98 Z" fill="#1f6b52"/>
+  <path d="M64 32 L30 75 Q64 81 98 75 Z" fill="#278263"/>
+  <path d="M64 18 L40 52 Q64 57 88 52 Z" fill="#329c77"/>
+  <circle cx="52" cy="64" r="4.5" fill="#e05650"/>
+  <circle cx="76" cy="60" r="4" fill="#f6d27a"/>
+  <circle cx="63" cy="83" r="5" fill="#f6d27a"/>
+  <circle cx="42" cy="88" r="4" fill="#8cc8ff"/>
+  <circle cx="84" cy="87" r="4.2" fill="#e05650"/>
+  <path d="M64 8 L67.6 15.8 L76 16.9 L69.8 22.8 L71.4 31.2 L64 27.1 L56.6 31.2 L58.2 22.8 L52 16.9 L60.4 15.8 Z" fill="#f6d27a"/>
+</svg>

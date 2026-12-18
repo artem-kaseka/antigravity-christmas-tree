@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ASCII Christmas Tree</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #282b36;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --hud-pad-x: clamp(16px, 4.5vw, 48px);
+      --hud-pad-bottom: clamp(18px, 3.2vh, 64px);
+    }
+
+    :root[data-record="true"] {
+      --bg: #000000;
+      --hud-pad-x: 56px;
+      --hud-pad-bottom: 84px;
+    }
+
+    :root[data-aspect="4x5"] {
+      --hud-pad-x: 48px;
+      --hud-pad-bottom: 52px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: #f0ece2;
+      font-family: var(--font-mono);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    canvas#webgl {
+      display: block;
+      background: var(--bg);
+      image-rendering: pixelated;
+    }
+
+    .hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hud-bottom-left {
+      position: absolute;
+      left: var(--hud-pad-x);
+      bottom: var(--hud-pad-bottom);
+      height: 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hud-title {
+      font-size: clamp(10.5px, 1.85vw, 20px);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: rgba(234, 238, 246, 0.56);
+      line-height: 1;
+      white-space: nowrap;
+      transition: color 0.28s ease;
+    }
+
+    #stage:hover .hud-title,
+    #stage:focus-within .hud-title,
+    :root[data-record="true"] .hud-title {
+      color: rgba(244, 239, 228, 0.92);
+    }
+
+    .controls {
+      position: absolute;
+      right: var(--hud-pad-x);
+      bottom: var(--hud-pad-bottom);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+      opacity: 0.34;
+      transition: opacity 0.26s ease;
+    }
+
+    #stage:hover .controls,
+    #stage:focus-within .controls {
+      opacity: 1;
+    }
+
+    :root[data-record="true"] .controls {
+      display: none;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(218, 224, 236, 0.78);
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #f4f6fa;
+    }
+
+    .ctrl-btn[aria-pressed="true"] {
+      background: rgba(232, 198, 120, 0.14);
+      border-color: rgba(232, 198, 120, 0.3);
+      color: #ebd08a;
+    }
+
+    .ctrl-btn:focus-visible {
+      outline: 2px solid rgba(232, 198, 120, 0.65);
+      outline-offset: 2px;
+    }
+
+    .ctrl-btn svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .ctrl-btn .icon-alt {
+      display: none;
+    }
+
+    .ctrl-btn[data-active="true"] .icon-main {
+      display: none;
+    }
+
+    .ctrl-btn[data-active="true"] .icon-alt {
+      display: block;
+    }
+
+    #err-box {
+      display: none;
+      position: absolute;
+      inset: 50% 16px auto 16px;
+      transform: translateY(-50%);
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(240, 110, 100, 0.5);
+      background: rgba(24, 10, 10, 0.9);
+      color: #ffd6d2;
+      font-size: 11px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+      z-index: 20;
+    }
+
+    @media (max-width: 240px) {
+      .hud-bottom-left {
+        bottom: 52px;
+      }
+      .controls {
+        left: var(--hud-pad-x);
+        right: auto;
+        bottom: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="webgl" role="img" aria-label="Glowing colored ASCII 3D Christmas tree orbiting on a dark mirrored floor"></canvas>
+    <div id="err-box" role="alert"></div>
+
+    <div class="hud" aria-hidden="true">
+      <div class="hud-bottom-left">
+        <span class="hud-title">MERRY CHRISTMAS</span>
+      </div>
+    </div>
+
+    <div class="controls" role="toolbar" aria-label="Playback controls">
+      <button class="ctrl-btn" type="button" id="sound-btn" aria-pressed="false" aria-label="Sound" title="Toggle music">
+        <svg class="icon-main" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 6.2H5L8.5 3.3V12.7L5 9.8H2.5V6.2Z"/>
+          <path d="M11 6.2L14 9.8M14 6.2L11 9.8"/>
+        </svg>
+        <svg class="icon-alt" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 6.2H5L8.5 3.3V12.7L5 9.8H2.5V6.2Z"/>
+          <path d="M11 5.6C12 6.4 12.4 7.2 12.4 8C12.4 8.8 12 9.6 11 10.4"/>
+          <path d="M12.9 3.8C14.3 5 14.9 6.4 14.9 8C14.9 9.6 14.3 11 12.9 12.2"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn" type="button" id="pause-btn" aria-label="Pause animation" title="Pause or play">
+        <svg class="icon-main" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <rect x="4" y="3.2" width="2.8" height="9.6" rx="0.8"/>
+          <rect x="9.2" y="3.2" width="2.8" height="9.6" rx="0.8"/>
+        </svg>
+        <svg class="icon-alt" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M4.6 3.2C4.6 2.7 5.1 2.4 5.6 2.6L12.6 7.3C13 7.6 13 8.4 12.6 8.7L5.6 13.4C5.1 13.6 4.6 13.3 4.6 12.8V3.2Z"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

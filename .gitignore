@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+*.tmp
+node_modules/
+sidecars/tree-panel/demo/
+sidecars/tree-panel/public/

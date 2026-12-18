@@ -1,0 +1,21 @@
+{
+  "name": "christmas-tree",
+  "displayName": "Christmas Tree",
+  "description": "Adds a procedural colored-ASCII glowing 3D Christmas tree panel to the Antigravity side pane with a mirrored floor, drifting snow, and optional Carol of the Bells audio.",
+  "version": "2.0.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Artem",
+    "url": "https://github.com/artem-kaseka"
+  },
+  "homepage": "https://github.com/artem-kaseka/antigravity-christmas-tree",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/artem-kaseka/antigravity-christmas-tree"
+  },
+  "suggestedPrompts": [
+    "Open the Christmas Tree side pane",
+    "Turn on the Christmas Tree plugin",
+    "How do I toggle the sound on the Christmas Tree panel?"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "christmas-tree-sidecar",
+  "version": "2.0.0",
+  "description": "Procedural colored-ASCII glowing 3D Christmas tree sidecar panel for Google Antigravity.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/synthCarol.mjs && vite build",
+    "preview": "vite preview",
+    "synth": "node scripts/synthCarol.mjs",
+    "record": "node scripts/record.mjs",
+    "record:4x5": "node scripts/record.mjs --4x5"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^6.2.0"
+  }
+}
